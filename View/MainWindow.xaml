@@ -218,14 +218,14 @@
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
                     <Button Content="{Binding ButtonContent2}" Style="{StaticResource TopButtonStyle}" Command="{Binding OpenComand2}" Width="120"/>
                     <Button Content="{Binding ButtonContent1}" Style="{StaticResource TopButtonStyle}" Command="{Binding OpenComand1}" Width="120" Cursor=""/>
-                    
+
                 </StackPanel>
 
                 <!-- Правые настройки -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" 
                             Visibility="{Binding IsRightCellsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
 
-                    
+
 
                     <TextBlock Text="Конфигурация:"
                              VerticalAlignment="Center"
@@ -1815,7 +1815,7 @@ MaxWidth="850">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    
+
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
@@ -1845,7 +1845,7 @@ MaxWidth="850">
                              FontWeight="Bold"
                              VerticalAlignment="Center"
                              Margin="0,0,15,0"/>
-                    
+
 
                     <TextBlock Text="Режим: " 
                              Foreground="{StaticResource WhiteBrush}"
