@@ -64,6 +64,7 @@ namespace NewAPP
                 {
                     SelectedColumns = value.Columns;
                     SelectedSensorsCount = value.Sensors;
+                    _dataBase?.SaveSetting("DisplayConfig", value.Name);//поле сохранения
                 }
             }
         }
@@ -904,6 +905,11 @@ namespace NewAPP
 
                 // Загрузка данных
                 InitializeTerminals();
+
+                string savedConfigName = _dataBase.GetSetting("DisplayConfig", "4x4");
+                Display = SensorConfig.FirstOrDefault(c => c.Name == savedConfigName)
+                          ?? SensorConfig.First();
+                    
                 UpdateVisibleSensors();
 
 

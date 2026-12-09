@@ -183,7 +183,13 @@ namespace NewAPP.Services
     FOREIGN KEY (NomenclatureId) REFERENCES nomenclature(Id)
 )";
                 createTable.ExecuteNonQuery();
-                
+                //таблица для сохранения конфигурации
+                createTable.CommandText = @"CREATE TABLE IF NOT EXISTS AppSettings (
+                Key TEXT PRIMARY KEY,
+                Value TEXT
+                )";
+                createTable.ExecuteNonQuery();
+
             }
         }
 
@@ -1051,6 +1057,34 @@ namespace NewAPP.Services
                 var result = createTable.ExecuteNonQuery();
                 return result > 0;
 
+            }
+        }
+        //новый метод
+        public void SaveSetting ( string key, string value )
+        {
+            using (var connection = new SqliteConnection(_connection))
+            {
+                connection.Open();
+                var cmd = connection.CreateCommand();
+                cmd.CommandText = @"INSERT INTO AppSettings (Key, Value) 
+                            VALUES (@key, @value)
+                            ON CONFLICT(Key) DO UPDATE SET Value = @value";
+                cmd.Parameters.AddWithValue("@key", key);
+                cmd.Parameters.AddWithValue("@value", value ?? "");
+                cmd.ExecuteNonQuery();
+            }
+        } 
+        //новый метод
+        public string GetSetting ( string key, string defaultValue = null )
+        {
+            using (var connection = new SqliteConnection(_connection))
+            {
+                connection.Open();
+                var cmd = connection.CreateCommand();
+                cmd.CommandText = "SELECT Value FROM AppSettings WHERE Key = @key";
+                cmd.Parameters.AddWithValue("@key", key);
+                var result = cmd.ExecuteScalar();
+                return result != null ? result.ToString() : defaultValue;
             }
         }
 

@@ -704,7 +704,7 @@ MaxWidth="850">
                    FontWeight="Bold"
                    Margin="0,0,0,15"/>
 
-                                        <TextBlock Text="Калибровка эталонным весом"
+                                        <TextBlock Text="Калибровка единицами"
                    Foreground="White"
                    FontSize="16"
                    FontWeight="SemiBold"
@@ -716,7 +716,7 @@ MaxWidth="850">
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
 
-                                            <TextBlock Text="Эталонный вес:"
+                                            <TextBlock Text="Кол-во штук:"
                        Foreground="#95A5A6"
                        FontSize="12"
                        VerticalAlignment="Center"/>
@@ -741,7 +741,7 @@ MaxWidth="850">
                              BorderThickness="0"/>
 
                                                     <TextBlock Grid.Column="1"
-                               Text=" кг"
+                               Text=" шт"
                                Foreground="White"
                                VerticalAlignment="Center"
                                Margin="5,0,0,0"/>
